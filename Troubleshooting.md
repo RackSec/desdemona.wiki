@@ -1,8 +1,6 @@
-# Development
+# Front-end development
 
-## `lein figwheel` ...
-
-### ... breaks with something about `cljs/analyzer`
+## `lein figwheel` can't find `cljs/analyzer`
 
 If you see something like this:
 
