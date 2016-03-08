@@ -1,3 +1,3 @@
 - [[Home|Home]]
-- End-user documentation
-- Developer documentation
+- [[End-user documentation|Documentation]]
+- [[Developer documentation|Development]]
