@@ -50,4 +50,88 @@ cljs.user=>
 
 You can test that you're talking directly to the browser by evaluating an expression such as `(js/alert "Hello from the terminal!")`, which should cause an alert dialog box in the browser.
 
+As usual, if you intend to use the terminal REPL directly (instead of using e.g. an IDE-provided REPL through nREPL or something), consider using `rlwrap` (available through most package managers including Homebrew) like this: `rlwrap lein figwheel`. This will give you libreadline-style line editing capability.
+ 
 [figwheel]: https://github.com/bhauman/lein-figwheel
+
+### Running the tests
+
+We use [doo][doo] to facilitate running. To run all of the tests in real browsers, doo uses Karma, a test runner. Karma is distributed as an npm package, which needs to be installed first. To install the npm packages, run:
+
+```
+lein npm install
+```
+
+If you're familiar with npm, this is equivalent to just `npm install`. This will install Karma and the required plugins. To run the tests once in Firefox:
+
+```
+$ lein doo firefox test once
+
+;; ======================================================================
+;; Testing with Firefox:
+
+LOG: 'Testing desdemona.ui.core-test'
+Firefox 44.0.0 (Mac OS X 10.11.0): Executed 1 of 1 SUCCESS (0.011 secs / 0.013 secs)
+```
+
+Typically, you want to run the tests continuously, and ideally even practice test-driven development whenever possible. To do that, simply elide the `once`, like so:
+
+```
+> lein doo firefox test        17:10:19
+Building ...
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/org/clojure/clojurescript/1.7.228/clojurescript-1.7.228.jar!/cljs/core.cljs
+Compiling src/desdemona/ui/core.cljs
+Compiling test/desdemona/ui/core_test.cljs
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/org/clojure/clojurescript/1.7.228/clojurescript-1.7.228.jar!/clojure/string.cljs
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/org/clojure/clojurescript/1.7.228/clojurescript-1.7.228.jar!/cljs/pprint.cljs
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/org/clojure/clojurescript/1.7.228/clojurescript-1.7.228.jar!/cljs/test.cljs
+Compiling test/desdemona/ui/runner.cljs
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/karma-reporter/karma-reporter/0.1.0/karma-reporter-0.1.0.jar!/jx/reporter/karma.cljs
+Reading analysis cache for jar:file:/Users/lvh/.m2/repository/doo/doo/0.1.6/doo-0.1.6.jar!/doo/runner.cljs
+Copying file:/Users/lvh/Projects/rackspace/desdemona/src/desdemona/ui/core.cljs to out/desdemona/ui/core.cljs
+... done. Elapsed 1.055524177 seconds
+[doo] Started karma server
+
+;; ======================================================================
+;; Testing with Firefox:
+
+[doo] Started karma run
+Watching paths: /Users/lvh/Projects/rackspace/desdemona/src, /Users/lvh/Projects/rackspace/desdemona/test
+
+Change detected, recompiling ...
+Compiling src/desdemona/ui/core.cljs
+Compiling test/desdemona/ui/core_test.cljs
+Compiling test/desdemona/ui/runner.cljs
+Copying file:/Users/lvh/Projects/rackspace/desdemona/src/desdemona/ui/core.cljs to out/desdemona/ui/core.cljs
+... done. Elapsed 0.105915272 seconds
+
+;; ======================================================================
+;; Testing with Firefox:
+
+[doo] Started karma run
+LOG: 'Testing desdemona.ui.core-test'
+Firefox 44.0.0 (Mac OS X 10.11.0) desdemona.ui.core-test add-tests FAILED
+	Fail (add-tests) (cljs/test.js:371:11)
+	Expected (= (c/add 1 2) 3)
+	Actual: (not (= -1 3))
+
+Firefox 44.0.0 (Mac OS X 10.11.0): Executed 1 of 1 (1 FAILED) (0 secs / 0.011 seFirefox 44.0.0 (Mac OS X 10.11.0): Executed 1 of 1 (1 FAILED) ERROR (0.017 secs / 0.011 secs)
+Change detected, recompiling ...
+Compiling src/desdemona/ui/core.cljs
+Compiling test/desdemona/ui/core_test.cljs
+Compiling test/desdemona/ui/runner.cljs
+Copying file:/Users/lvh/Projects/rackspace/desdemona/src/desdemona/ui/core.cljs to out/desdemona/ui/core.cljs
+... done. Elapsed 0.113700553 seconds
+
+;; ======================================================================
+;; Testing with Firefox:
+
+[doo] Started karma run
+LOG: 'Testing desdemona.ui.core-test'
+Firefox 44.0.0 (Mac OS X 10.11.0): Executed 1 of 1 SUCCESS (0.013 secs / 0.01 secs)
+```
+
+As you can see, the tests are automatically re-ran whenever the code changes.
+
+
+[doo]: https://github.com/bensu/doo
