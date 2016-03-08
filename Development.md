@@ -131,7 +131,6 @@ LOG: 'Testing desdemona.ui.core-test'
 Firefox 44.0.0 (Mac OS X 10.11.0): Executed 1 of 1 SUCCESS (0.013 secs / 0.01 secs)
 ```
 
-As you can see, the tests are automatically re-ran whenever the code changes.
-
+As you can see, the tests are automatically re-ran whenever the code changes. This will also keep a separate Firefox open, so it shouldn't impact your normal work environment. 
 
 [doo]: https://github.com/bensu/doo
